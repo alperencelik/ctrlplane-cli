@@ -99,6 +99,7 @@ ctrlplane rm guestbook
 image, args, env, CPU and memory limits, probes and webhook port come from your operator's
 Deployment (its `manager` container); flags given as well win, and the CLI says what it didn't
 use. For a private image, pipe the token in: `--registry-user you --registry-password-stdin`.
+
 ## Plugins
 
 Plugins are operators that the platform runs for you, for example a Crossplane provider. Turn one
@@ -112,6 +113,19 @@ ctrlplane plugin off crossplane-aws-s3  # refused while its resources exist
 
 If the platform refuses, the CLI shows the reason. Each plugin's API types and an example are on
 the site's plugin catalog: `https://app.ctrlplane.run/plugins`.
+
+## Agent skill
+
+The CLI has a skill that teaches Claude Code how to use `ctrlplane`. Install it:
+
+```sh
+ctrlplane skill install                        # ~/.claude/skills/ctrlplane/SKILL.md
+ctrlplane skill install --dir .claude/skills   # only for this project
+```
+
+- For a different agent, give its skills directory with `--dir`.
+- To see the skill, run `ctrlplane skill`.
+- After you update the CLI, run `ctrlplane skill install` again.
 
 ## Build
 
